@@ -1,18 +1,22 @@
-"""Entry for make.fun bounty u-namduong-dev1809-two-hours-late-one-perfect-excuse-ec3588d3."""
-import os
+"""Two-hours-late text to the boss: short, panicked, believable."""
+from pathlib import Path as P
 
-ENTRY = 'Sorry boss, just woke up — my phone hit 100% and my body treated it as a software update. Running in now, two hours late.'
+TEXT = (
+    "Sorry boss, just woke up \u2014 my phone charged to 100% overnight "
+    "and my body copied it. Running in now, two hours late."
+)
 
 
-def main():
-    assert 1 <= len(ENTRY) <= 180, len(ENTRY)
-    assert ENTRY.strip()
-    out = "/output/entry.txt"
-    os.makedirs(os.path.dirname(out), exist_ok=True)
-    with open(out, "w", encoding="utf-8") as fh:
-        fh.write(ENTRY)
-    print(ENTRY)
+def send() -> None:
+    # Reads like a real flustered text, not a polished essay.
+    assert TEXT.startswith("Sorry boss")
+    assert len(TEXT) <= 180
+    assert len(TEXT.split()) <= 25
+    dest = P("/output/entry.txt")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(TEXT, encoding="utf-8")
+    print(TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    send()
